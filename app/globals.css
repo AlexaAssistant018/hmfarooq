@@ -142,7 +142,7 @@ body {
   @media (prefers-reduced-motion: no-preference) {
     @keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
     @keyframes reveal-clip { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-    @keyframes parallax { from { transform: translateY(-7%) scale(1.14); } to { transform: translateY(7%) scale(1.14); } }
+    @keyframes parallax { from { transform: translateY(-3%) scale(1.06); } to { transform: translateY(3%) scale(1.06); } }
     @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes line-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     @keyframes hero-drift { from { transform: translateY(0) scale(1); } to { transform: translateY(12%) scale(1.06); } }
@@ -153,7 +153,7 @@ body {
     @keyframes hero-art { from { transform: translateY(0) scale(1); } to { transform: translateY(70px) scale(1.12); } }
     @keyframes foot-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
-    @keyframes parallax-x { from { transform: translateX(-7%) scale(1.16); } to { transform: translateX(7%) scale(1.16); } }
+    @keyframes parallax-x { from { transform: translateX(-3%) scale(1.06); } to { transform: translateX(3%) scale(1.06); } }
     @keyframes clip-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
     @keyframes story-copy { 0% { opacity: 0; transform: translateY(34px); } 22%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-34px); } }
     @keyframes story-zoom { from { transform: scale(1); } to { transform: scale(1.22); } }

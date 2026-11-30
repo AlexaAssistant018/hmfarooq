@@ -2,7 +2,7 @@ import { IMAGES } from "@/lib/images";
 
 export type Offering = { name: string; detail: string };
 export type ServiceGroup = "People" | "Building & finishing" | "Lifting & logistics";
-export type ServiceImage = { src: string; alt: string };
+export type ServiceImage = { src: string; alt: string; pos?: string };
 
 export type Service = {
   slug: string;
@@ -175,7 +175,7 @@ export const SERVICES: Service[] = [
     ],
     suitedFor: ["Main contractors and subcontractors", "Developers with active sites", "Facility teams with plant or equipment to move", "Projects with a short-term lifting requirement"],
     toBrief: ["What is to be lifted and its approximate weight", "Lift height and reach", "Site location and access", "Duration and working hours", "Site safety and permit requirements"],
-    image: { src: "/images/project-crane-site.jpg", alt: "Building under construction with a tower crane" },
+    image: { src: "/images/project-crane-site.jpg", alt: "Building under construction with a tower crane", pos: "65% 50%" },
     supportingImages: [{ src: "/images/crane-sunset.jpg", alt: "An excavator and scaffolding silhouetted against a sunset" }],
     whatsappMessage: wa("your Lifting Services, Equipment and Operators"),
     formValue: "Lifting Services, Equipment & Operators",

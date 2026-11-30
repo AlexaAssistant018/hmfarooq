@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export type ExplorerService = {
   slug: string; number: string; short: string; group: string; tagline: string; description: string;
-  offerings: string[]; image?: { src: string; alt: string };
+  offerings: string[]; image?: { src: string; alt: string; pos?: string };
 };
 
 /**
@@ -66,7 +66,7 @@ export function ServicesExplorer({ services }: { services: ExplorerService[] }) 
                 {services.map((s, i) => (
                   <div key={s.slug} className={cn("absolute inset-0 transition-opacity duration-700", i === active ? "opacity-100" : "opacity-0")} aria-hidden={i !== active}>
                     {s.image ? (
-                      seen.includes(i) && <Image src={s.image.src} alt={i === active ? s.image.alt : ""} fill sizes="(min-width:1024px) 40vw, 0px" className={cn("object-cover transition-transform duration-[1600ms] ease-[var(--ease-out-expo)]", i === active ? "scale-100" : "scale-110")} />
+                      seen.includes(i) && <Image src={s.image.src} alt={i === active ? s.image.alt : ""} fill sizes="(min-width:1024px) 100vw, 0px" className={cn("object-cover transition-transform duration-[1600ms] ease-[var(--ease-out-expo)]", i === active ? "scale-100" : "scale-110")} style={{ objectPosition: s.image.pos }} />
                     ) : (
                       <div className="flex h-full flex-col justify-between bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgb(255_255_255/0.035)_22px_23px)] p-8">
                         <span className="display text-[9rem] leading-none text-gold/25">{s.number}</span>

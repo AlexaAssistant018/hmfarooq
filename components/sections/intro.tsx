@@ -35,11 +35,11 @@ export function Intro() {
 
           <div className="relative lg:col-span-5">
             <div className="reveal-clip-x relative aspect-[4/5] overflow-hidden bg-line">
-              <Image src="/images/stadium-workers.jpg" alt="Workers in safety vests carrying a beam across a large stadium construction site" fill sizes="(min-width:1024px) 38vw, 100vw" className="parallax object-cover object-[48%_50%]" />
+              <Image src="/images/project-worker-team.jpg" alt="Site team in safety vests and helmets walking toward a scaffolded concrete building under a tower crane" fill sizes="(min-width:1024px) 80vw, 100vw" className="parallax object-cover object-[45%_50%]" />
             </div>
             <figure className="reveal absolute -bottom-8 -start-4 hidden w-40 border-[6px] border-paper bg-paper sm:block lg:-start-14 lg:w-52">
               <div className="relative aspect-square overflow-hidden">
-                <Image src="/images/project-helmets-scaffold.jpg" alt="Safety helmets in front of scaffolding" fill sizes="208px" className="object-cover" />
+                <Image src="/images/project-helmets-scaffold.jpg" alt="Safety helmets in front of scaffolding" fill sizes="640px" className="object-cover" />
               </div>
             </figure>
             <p className="label mt-3 text-slate sm:text-end">Fig. 02: On site</p>

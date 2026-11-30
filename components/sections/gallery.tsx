@@ -36,7 +36,7 @@ export function Gallery() {
           {items.map((g, i) => (
             <figure key={g.id} className="reveal-scale mb-10 break-inside-avoid">
               <button type="button" onClick={() => setOpenId(g.id)} aria-label={`View larger: ${g.title}`} className={cn("group relative block w-full overflow-hidden bg-line", RATIOS[i % RATIOS.length])}>
-                <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className="zoom object-cover" />
+                <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 80vw, (min-width:640px) 120vw, 260vw" className="zoom object-cover" />
                 <span aria-hidden className="label absolute bottom-0 start-0 bg-ink px-3 py-2 text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">{g.category}</span>
               </button>
               <figcaption className="mt-3 text-sm leading-snug text-slate"><span className="font-semibold text-ink">{g.title}.</span> {g.caption}</figcaption>

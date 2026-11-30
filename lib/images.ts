@@ -3,7 +3,7 @@
  * Photos are either (a) supplied by the company, or (b) freely licensed photographs from
  * Wikimedia Commons, credited on /credits as their licences require.
  */
-export type Img = { src: string; alt: string };
+export type Img = { src: string; alt: string; pos?: string };
 
 type Credit = { by: string; license: string; source?: string };
 const COMPANY_SUPPLIED: Credit = { by: "Supplied by HM Farooq Constructing Company", license: "All rights reserved by owner" };

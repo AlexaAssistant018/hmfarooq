@@ -23,7 +23,7 @@ export function ServicesListing() {
                   <article key={s.slug} className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
                     <Link href={`/services/${s.slug}`} aria-hidden tabIndex={-1} className={cn("reveal-clip relative block aspect-[4/3] overflow-hidden bg-navy lg:col-span-6", i % 2 === 1 && "lg:order-2")}>
                       {s.image ? (
-                        <Image src={s.image.src} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="zoom object-cover" />
+                        <Image src={s.image.src} alt="" fill sizes="(min-width:1024px) 75vw, 100vw" className="zoom object-cover" />
                       ) : (
                         <div className="flex h-full items-end bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgb(255_255_255/0.04)_22px_23px)] p-8"><span className="display text-[8rem] leading-none text-gold/30">{s.number}</span></div>
                       )}
