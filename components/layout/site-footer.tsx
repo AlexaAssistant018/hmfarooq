@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { COMPANY, NAV_LINKS, telLink, whatsappLink } from "@/lib/constants";
+import { COMPANY, NAV_LINKS, gmailLink, telLink, whatsappLink } from "@/lib/constants";
 import { SERVICES } from "@/lib/services";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/layout/logo";
@@ -50,6 +50,7 @@ export function SiteFooter() {
             <h2 className={colTitle}>Contact</h2>
             <ul dir="ltr">
               {COMPANY.phones.map((p) => <li key={p.tel}><a href={telLink(p.tel)} className={`${link} text-base text-white`}>{p.display}</a></li>)}
+              <li><a href={gmailLink()} target="_blank" rel="noopener noreferrer" className={`email ${link} break-all`}>{COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span></a></li>
               <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-white/60">{COMPANY.country}<br />Serving requirements within Qatar.</p>

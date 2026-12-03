@@ -7,6 +7,7 @@ export const COMPANY = {
     { display: "+974 50857073", tel: "+97450857073" },
     { display: "+974 77463757", tel: "+97477463757" },
   ],
+  email: "infor@hmfarooq.com",
   whatsappNumber: "97450857073",
   defaultWhatsAppMessage:
     "Hello HM Farooq Constructing Company, I would like to inquire about your services.",
@@ -22,6 +23,10 @@ export function whatsappLink(message: string = COMPANY.defaultWhatsAppMessage) {
 }
 
 export const telLink = (tel: string) => `tel:${tel}`;
+
+/** Opens a Gmail compose window with the company address as recipient. */
+export const gmailLink = () =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(COMPANY.email)}`;
 
 export const NAV_LINKS = [
   { key: "home", label: "Home", href: "/" },

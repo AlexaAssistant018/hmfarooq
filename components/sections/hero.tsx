@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { HeroBuilding } from "@/components/sections/hero-building";
 import { HeroCard } from "@/components/sections/hero-card";
-import { COMPANY, telLink } from "@/lib/constants";
+import { COMPANY, gmailLink, telLink } from "@/lib/constants";
 import { getService } from "@/lib/services";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
@@ -55,6 +55,7 @@ export function Hero() {
             {COMPANY.phones.map((p) => (
               <a key={p.tel} href={telLink(p.tel)} className="label inline-flex min-h-10 items-center gap-2 text-white transition-colors hover:text-ink"><Phone className="size-3.5" aria-hidden />{p.display}</a>
             ))}
+            <a href={gmailLink()} target="_blank" rel="noopener noreferrer" className="email label inline-flex min-h-10 items-center gap-2 text-white transition-colors hover:text-ink"><Mail className="size-3.5" aria-hidden />{COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span></a>
           </p>
         </div>
       </Container>

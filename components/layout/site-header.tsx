@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { COMPANY, NAV_LINKS, telLink } from "@/lib/constants";
+import { COMPANY, NAV_LINKS, gmailLink, telLink } from "@/lib/constants";
 import { SERVICES } from "@/lib/services";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/layout/logo";
@@ -44,12 +44,12 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color,transform] duration-500 ease-[var(--ease-out-expo)]",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color,transform] duration-500 ease-out-expo",
         hidden && !open && "max-lg:-translate-y-full motion-reduce:max-lg:translate-y-0",
         scrolled ? "border-b border-white/10 bg-ink/70 text-white shadow-lg shadow-black/25 backdrop-blur-xl backdrop-saturate-150" : "bg-transparent text-white",
       )}
     >
-      <div className={cn("mx-auto flex max-w-[1320px] items-stretch justify-between px-5 transition-[height] duration-500 ease-[var(--ease-out-expo)] sm:px-8 lg:px-12", scrolled ? "h-14" : "h-[var(--header-h)]")}>
+      <div className={cn("mx-auto flex max-w-330 items-stretch justify-between px-5 transition-[height] duration-500 ease-out-expo sm:px-8 lg:px-12", scrolled ? "h-14" : "h-(--header-h)")}>
         <div className="flex items-start"><Logo priority tone="dark" className="self-center" imgClassName={cn("transition-[height] duration-500", scrolled && "h-9 sm:h-10")} /></div>
 
         <nav aria-label="Primary" className={"hidden items-center lg:flex"}>
@@ -72,7 +72,7 @@ export function SiteHeader() {
                     <span className={cn("u-link", active && "u-link-on")}>{l.label}</span>
                     <ChevronDown aria-hidden className="size-3 transition-transform duration-300 group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" />
                   </Link>
-                  <div className="invisible absolute start-1/2 top-full w-[34rem] -translate-x-1/2 translate-y-2 pt-2 opacity-0 transition-all duration-300 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
+                  <div className="invisible absolute inset-s-1/2 top-full w-136 -translate-x-1/2 translate-y-2 pt-2 opacity-0 transition-all duration-300 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
                     <div className="border-t-2 border-gold bg-ink p-4 text-white shadow-2xl shadow-ink/40">
                       <ul className="grid grid-cols-2 gap-x-4">
                         {SERVICES.map((s) => (
@@ -92,7 +92,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href={telLink(COMPANY.phones[0].tel)} dir="ltr" className={"label hidden min-h-12 items-center px-2 transition-colors hover:text-ember xl:inline-flex"}>{COMPANY.phones[0].display}</a>
+          <div className="hidden flex-col items-end justify-center xl:flex" dir="ltr">
+            <a href={telLink(COMPANY.phones[0].tel)} className="label inline-flex min-h-6 items-center px-2 transition-colors hover:text-ember">{COMPANY.phones[0].display}</a>
+            <a href={gmailLink()} target="_blank" rel="noopener noreferrer" className="email label inline-flex min-h-6 items-center px-2 transition-colors hover:text-ember">{COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span></a>
+          </div>
           <Link href="/contact" className={cn(buttonVariants({ variant: "ember", size: "sm" }), "hidden lg:inline-flex")}>
             Request a quote <ArrowUpRight aria-hidden />
           </Link>
@@ -102,9 +105,9 @@ export function SiteHeader() {
               <Menu className="size-6" aria-hidden />
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Content aria-describedby={undefined} className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink text-white focus:outline-none lg:hidden">
+              <Dialog.Content aria-describedby={undefined} className="fixed inset-0 z-70 flex flex-col overflow-y-auto bg-ink text-white focus:outline-none lg:hidden">
                 <Dialog.Title className="sr-only">Site navigation</Dialog.Title>
-                <div className="flex h-[var(--header-h)] shrink-0 items-start justify-between px-5 sm:px-8">
+                <div className="flex h-(--header-h) shrink-0 items-start justify-between px-5 sm:px-8">
                   <Logo tone="dark" />
                   <Dialog.Close aria-label="Close menu" className="grid size-12 place-items-center"><X className="size-6" aria-hidden /></Dialog.Close>
                 </div>
@@ -127,6 +130,7 @@ export function SiteHeader() {
                       <a key={p.tel} href={telLink(p.tel)} className={buttonVariants({ variant: "light", full: true, size: "sm" })}>{p.display}</a>
                     ))}
                   </div>
+                  <a href={gmailLink()} target="_blank" rel="noopener noreferrer" dir="ltr" className={`email ${buttonVariants({ variant: "light", full: true, size: "sm" })}`}>{COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span></a>
                   <p className="label pt-3 text-white/45">Licence No. {COMPANY.licenseNo} · Qatar</p>
                 </div>
               </Dialog.Content>

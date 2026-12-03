@@ -81,6 +81,14 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* Email addresses only: Times New Roman, as typed. Must stay after .display and .label. */
+.email {
+  font-family: "Times New Roman", Times, serif;
+  /* Scales the glyphs up (about 25%) at every size; raise or lower to taste. */
+  font-size-adjust: 0.56;
+  letter-spacing: normal;
+  text-transform: none;
+}
 .prose-lead { font-size: 1.0625rem; line-height: 1.7; text-wrap: pretty; }
 @media (min-width: 640px) { .prose-lead { font-size: 1.1875rem; } }
 

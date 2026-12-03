@@ -4,7 +4,7 @@ import { Container, Section } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/contact/whatsapp-button";
-import { COMPANY, telLink } from "@/lib/constants";
+import { COMPANY, gmailLink, telLink } from "@/lib/constants";
 
 /** Closing call to action. Numbers are the hero of this section. */
 export function ContactBand({
@@ -36,6 +36,8 @@ export function ContactBand({
               </li>
             ))}
           </ul>
+          <p className="label mt-5 text-gold-deep">Email us</p>
+          <a href={gmailLink()} target="_blank" rel="noopener noreferrer" className="email display mt-2 inline-block break-all text-2xl transition-colors hover:text-ember">{COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span></a>
           <p className="label mt-5 text-slate">{COMPANY.name}<br />Licence No. {COMPANY.licenseNo} · {COMPANY.country}</p>
         </div>
       </Container>

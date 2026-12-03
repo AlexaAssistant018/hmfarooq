@@ -30,7 +30,7 @@ export function Identity() {
 /** Full-bleed photograph as a pause between text sections. */
 export function Interlude() {
   return (
-    <div className="reveal-clip relative aspect-[4/3] w-full overflow-hidden bg-ink sm:aspect-[21/9]">
+    <div className="reveal-clip relative aspect-4/3 w-full overflow-hidden bg-ink sm:aspect-21/9">
       <Image src="/images/construction-site-team.jpg" alt="A site team working beside scaffolding and a crane" fill sizes="100vw" className="parallax object-cover" />
     </div>
   );
@@ -65,7 +65,7 @@ export function RoleInQatar() {
     <Section tone="paper">
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-6 lg:order-2 lg:col-start-7">
-          <div className="reveal-clip relative aspect-[4/5] overflow-hidden bg-line sm:aspect-[4/3] lg:aspect-[4/5]">
+          <div className="reveal-clip relative aspect-4/5 overflow-hidden bg-line sm:aspect-4/3 lg:aspect-4/5">
             <Image src="/images/doha-west-bay.jpg" alt="West Bay skyline in Doha, Qatar" fill sizes="(min-width:1024px) 85vw, 100vw" className="parallax object-cover object-[65%_50%]" />
           </div>
         </div>

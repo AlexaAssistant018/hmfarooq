@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { WhatsAppButton } from "@/components/contact/whatsapp-button";
 import { CallButton } from "@/components/contact/call-button";
 import { ContactForm } from "@/components/contact/contact-form";
-import { COMPANY } from "@/lib/constants";
+import { COMPANY, gmailLink } from "@/lib/constants";
 
 // All ten slugs are known up front and prerendered; opt out of the dev-time instant-shell check for `params`.
 export const instant = false;
@@ -69,6 +69,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <CallButton index={0} variant="dark" full size="sm" label={COMPANY.phones[0].display} />
                   <CallButton index={1} variant="dark" full size="sm" label={COMPANY.phones[1].display} />
                 </div>
+                <a href={gmailLink()} target="_blank" rel="noopener noreferrer" className="email flex min-h-11 items-center justify-center break-all text-sm font-semibold transition-colors hover:text-ember">{COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span></a>
               </div>
               <div className="mt-10 lg:mt-0">
                 <p className="label text-gold-deep">Best suited for</p>
@@ -93,7 +94,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="label text-gold-deep">In practice</p>
             <div className={`mt-6 grid gap-4 ${s.supportingImages.length > 1 ? "sm:grid-cols-2" : ""}`}>
               {s.supportingImages.map((img) => (
-                <div key={img.src} className="reveal-clip relative aspect-[16/10] overflow-hidden bg-line">
+                <div key={img.src} className="reveal-clip relative aspect-16/10 overflow-hidden bg-line">
                   <Image src={img.src} alt={img.alt} fill sizes="(min-width:640px) 50vw, 100vw" className="parallax object-cover" />
                 </div>
               ))}

@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ContactForm } from "@/components/contact/contact-form";
 import { CallButton } from "@/components/contact/call-button";
 import { WhatsAppButton } from "@/components/contact/whatsapp-button";
-import { COMPANY, telLink } from "@/lib/constants";
+import { COMPANY, gmailLink, telLink } from "@/lib/constants";
 
 const CHECKLIST = ["What you need: roles, trades or type of work", "How much: headcount, area or scope", "Where: the site or property location", "When: your start date and duration"];
 
@@ -21,6 +21,12 @@ export function ContactSection() {
                 <a href={telLink(p.tel)} className="display mt-1 inline-block text-3xl transition-colors hover:text-ember sm:text-4xl">{p.display}</a>
               </li>
             ))}
+            <li className="border-b border-ink/15 py-5">
+              <p className="label text-slate">Email</p>
+              <a href={gmailLink()} target="_blank" rel="noopener noreferrer" className="email display mt-1 inline-block break-all text-2xl transition-colors hover:text-ember sm:text-3xl">
+                {COMPANY.email}<span className="sr-only"> (opens Gmail in a new tab)</span>
+              </a>
+            </li>
           </ul>
           <div className="mt-6 grid gap-3 sm:grid-cols-2" dir="ltr">
             <CallButton index={0} variant="dark" full label="Call phone 1" />
